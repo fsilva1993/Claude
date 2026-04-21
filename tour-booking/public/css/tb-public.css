@@ -1,0 +1,227 @@
+/* Tour Booking — Public Styles */
+:root {
+    --tb-primary: #2563eb;
+    --tb-primary-hover: #1d4ed8;
+    --tb-success: #16a34a;
+    --tb-error: #dc2626;
+    --tb-border: #e5e7eb;
+    --tb-bg: #f9fafb;
+    --tb-radius: 10px;
+    --tb-shadow: 0 2px 12px rgba(0,0,0,.08);
+}
+
+/* Tour List */
+.tb-tour-list {
+    display: grid;
+    gap: 24px;
+    margin: 24px 0;
+}
+.tb-grid-1 { grid-template-columns: 1fr; }
+.tb-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.tb-grid-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) {
+    .tb-grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+    .tb-grid-2, .tb-grid-3 { grid-template-columns: 1fr; }
+}
+
+.tb-tour-card {
+    background: #fff;
+    border-radius: var(--tb-radius);
+    box-shadow: var(--tb-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, box-shadow .2s;
+}
+.tb-tour-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgba(0,0,0,.12);
+}
+.tb-tour-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+.tb-tour-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.tb-tour-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #111;
+}
+.tb-tour-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.tb-meta-item {
+    font-size: .85rem;
+    color: #555;
+    background: var(--tb-bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+.tb-price {
+    color: var(--tb-primary);
+    font-weight: 700;
+    background: #eff6ff;
+}
+.tb-tour-description {
+    color: #666;
+    font-size: .9rem;
+    flex: 1;
+    margin-bottom: 16px;
+}
+
+/* Buttons */
+.tb-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background .2s, opacity .2s;
+    text-align: center;
+}
+.tb-btn-primary {
+    background: var(--tb-primary);
+    color: #fff;
+}
+.tb-btn-primary:hover { background: var(--tb-primary-hover); }
+.tb-btn-full { width: 100%; display: block; }
+.tb-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Modal */
+.tb-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.tb-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+}
+.tb-modal-content {
+    position: relative;
+    background: #fff;
+    border-radius: var(--tb-radius);
+    padding: 32px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 1;
+}
+.tb-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: #999;
+    line-height: 1;
+}
+.tb-modal-close:hover { color: #333; }
+#tb-modal-title { margin: 0 0 20px; font-size: 1.4rem; }
+
+/* Form */
+.tb-form { max-width: 560px; margin: 0 auto; }
+.tb-form-group { margin-bottom: 16px; }
+.tb-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+@media (max-width: 500px) {
+    .tb-form-row { grid-template-columns: 1fr; }
+}
+.tb-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: .9rem;
+    color: #333;
+}
+.tb-form input,
+.tb-form select,
+.tb-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--tb-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color .2s;
+}
+.tb-form input:focus,
+.tb-form select:focus,
+.tb-form textarea:focus {
+    outline: none;
+    border-color: var(--tb-primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+.tb-price-preview {
+    font-size: .85rem;
+    color: #555;
+    margin-left: 8px;
+}
+.tb-total-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.tb-total-amount { font-size: 1.3rem; font-weight: 700; color: var(--tb-primary); }
+
+/* Messages */
+.tb-message {
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: .95rem;
+}
+.tb-message-success {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+.tb-message-error {
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+/* Spinner */
+.tb-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: tb-spin .6s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+@keyframes tb-spin { to { transform: rotate(360deg); } }
